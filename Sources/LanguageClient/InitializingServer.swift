@@ -223,7 +223,15 @@ extension InitializingServer {
 
 	private func handleRequest(_ request: ServerRequest) async {
 		guard case .initialized(let initResp) = self.state else {
-			fatalError("received a request without being initialized")
+			// A server may send requests (e.g. client/registerCapability) during the
+			// initialize handshake, before `state` becomes `.initialized`. Acknowledge them
+			// instead of crashing so the server is not left waiting for a response.
+			switch request {
+			case let .clientRegisterCapability(_, handler): await handler(nil)
+			case let .clientUnregisterCapability(_, handler): await handler(nil)
+			default: break
+			}
+			return
 		}
 
 		var newCaps = initResp.capabilities
