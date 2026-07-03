@@ -17,10 +17,10 @@ let package = Package(
 			targets: ["LanguageClient"]),
 	],
 	dependencies: [
-		.package(url: "https://github.com/ChimeHQ/LanguageServerProtocol", from: "0.13.3"),
+		.package(url: "https://github.com/W437/LanguageServerProtocol", from: "0.13.3"),
 		.package(url: "https://github.com/Frizlab/FSEventsWrapper", from: "2.1.0"),
 		.package(url: "https://github.com/davbeck/swift-glob", from: "0.0.0"),
-		.package(url: "https://github.com/ChimeHQ/JSONRPC", from: "0.9.0"),
+		.package(url: "https://github.com/W437/JSONRPC", from: "0.9.0"),
 		.package(url: "https://github.com/ChimeHQ/ProcessEnv", from: "1.0.0"),
 		.package(url: "https://github.com/groue/Semaphore", from: "0.0.8"),
 		.package(url: "https://github.com/mattmassicotte/Queue", from: "0.1.4"),
